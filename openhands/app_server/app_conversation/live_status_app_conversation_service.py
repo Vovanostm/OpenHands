@@ -287,12 +287,26 @@ class LiveStatusAppConversationService(AppConversationServiceBase):
             body_json = start_conversation_request.model_dump(
                 mode='json', context={'expose_secrets': True}
             )
-            response = await self.httpx_client.post(
-                f'{agent_server_url}/api/conversations',
-                json=body_json,
-                headers={'X-Session-API-Key': sandbox.session_api_key},
-                timeout=self.sandbox_startup_timeout,
-            )
+            _logger.info(f'Sending POST request to agent-server: {agent_server_url}/api/conversations')
+            _logger.info(f'Request body keys: {list(body_json.keys())}')
+            _logger.info(f'Workspace: {body_json.get("workspace", {})}')
+            _logger.info(f'Agent in request: {body_json.get("agent", {}).keys() if body_json.get("agent") else "None"}')
+            _logger.info(f'LLM model: {body_json.get("agent", {}).get("llm", {}).get("model") if body_json.get("agent") else "None"}')
+            _logger.debug(f'Timeout: {self.sandbox_startup_timeout}')
+            
+            try:
+                response = await self.httpx_client.post(
+                    f'{agent_server_url}/api/conversations',
+                    json=body_json,
+                    headers={'X-Session-API-Key': sandbox.session_api_key},
+                    timeout=self.sandbox_startup_timeout,
+                )
+                _logger.info(f'Received response from agent-server: status={response.status_code}')
+            except Exception as e:
+                _logger.error(f'Failed to POST to agent-server: {type(e).__name__}: {e}')
+                _logger.error(f'Agent server URL: {agent_server_url}')
+                _logger.error(f'Sandbox ID: {sandbox.id}')
+                raise
 
             response.raise_for_status()
             info = ConversationInfo.model_validate(response.json())

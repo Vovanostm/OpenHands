@@ -1,0 +1,106 @@
+[     111ms] ReferenceError: require is not defined
+    at drawSpawnPoints (http://localhost:5173/src/components/GameCanvas.tsx:106:29)
+    at render (http://localhost:5173/src/components/GameCanvas.tsx:82:3)
+    at http://localhost:5173/src/components/GameCanvas.tsx:34:5
+    at commitHookEffectListMount (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:16913:34)
+    at commitPassiveMountOnFiber (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18154:19)
+    at commitPassiveMountEffects_complete (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18127:17)
+    at commitPassiveMountEffects_begin (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18117:15)
+    at commitPassiveMountEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18107:11)
+    at flushPassiveEffectsImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19488:11)
+    at flushPassiveEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19445:22)
+[     112ms] ReferenceError: require is not defined
+    at drawSpawnPoints (http://localhost:5173/src/components/GameCanvas.tsx:106:29)
+    at render (http://localhost:5173/src/components/GameCanvas.tsx:82:3)
+    at http://localhost:5173/src/components/GameCanvas.tsx:34:5
+    at commitHookEffectListMount (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:16913:34)
+    at invokePassiveEffectMountInDEV (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18322:19)
+    at invokeEffectsInDev (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19699:19)
+    at commitDoubleInvokeEffectsInDEV (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19684:15)
+    at flushPassiveEffectsImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19501:13)
+    at flushPassiveEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19445:22)
+    at http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19326:17
+[     112ms] [ERROR] The above error occurred in the <GameCanvas> component:
+
+    at GameCanvas (http://localhost:5173/src/components/GameCanvas.tsx:22:3)
+    at div
+    at div
+    at div
+    at App (http://localhost:5173/src/App.tsx:28:28)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:14029
+[     112ms] [ERROR] The above error occurred in the <GameCanvas> component:
+
+    at GameCanvas (http://localhost:5173/src/components/GameCanvas.tsx:22:3)
+    at div
+    at div
+    at div
+    at App (http://localhost:5173/src/App.tsx:28:28)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:14029
+[     113ms] ReferenceError: require is not defined
+    at drawSpawnPoints (http://localhost:5173/src/components/GameCanvas.tsx:106:29)
+    at render (http://localhost:5173/src/components/GameCanvas.tsx:82:3)
+    at http://localhost:5173/src/components/GameCanvas.tsx:34:5
+    at commitHookEffectListMount (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:16913:34)
+    at commitPassiveMountOnFiber (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18154:19)
+    at commitPassiveMountEffects_complete (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18127:17)
+    at commitPassiveMountEffects_begin (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18117:15)
+    at commitPassiveMountEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18107:11)
+    at flushPassiveEffectsImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19488:11)
+    at flushPassiveEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19445:22)
+[   40536ms] ReferenceError: require is not defined
+    at drawSpawnPoints (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:106:45)
+    at render (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:82:3)
+    at http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:34:5
+    at commitHookEffectListMount (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:16913:34)
+    at commitPassiveMountOnFiber (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18154:19)
+    at commitPassiveMountEffects_complete (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18127:17)
+    at commitPassiveMountEffects_begin (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18117:15)
+    at commitPassiveMountEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18107:11)
+    at flushPassiveEffectsImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19488:11)
+    at flushPassiveEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19445:22)
+[   40537ms] ReferenceError: require is not defined
+    at drawSpawnPoints (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:106:45)
+    at render (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:82:3)
+    at http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:34:5
+    at commitHookEffectListMount (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:16913:34)
+    at invokePassiveEffectMountInDEV (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18322:19)
+    at invokeEffectsInDev (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19699:19)
+    at commitDoubleInvokeEffectsInDEV (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19684:15)
+    at flushPassiveEffectsImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19501:13)
+    at flushPassiveEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19445:22)
+    at commitRootImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19414:13)
+[   40536ms] [ERROR] The above error occurred in the <GameCanvas> component:
+
+    at GameCanvas (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:22:3)
+    at div
+    at div
+    at div
+    at App (http://localhost:5173/src/App.tsx:28:28)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:14029
+[   40537ms] [ERROR] The above error occurred in the <GameCanvas> component:
+
+    at GameCanvas (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:22:3)
+    at div
+    at div
+    at div
+    at App (http://localhost:5173/src/App.tsx:28:28)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:14029
+[   40538ms] ReferenceError: require is not defined
+    at drawSpawnPoints (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:106:45)
+    at render (http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:82:3)
+    at http://localhost:5173/src/components/GameCanvas.tsx?t=1773171723653:34:5
+    at commitHookEffectListMount (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:16913:34)
+    at commitPassiveMountOnFiber (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18154:19)
+    at commitPassiveMountEffects_complete (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18127:17)
+    at commitPassiveMountEffects_begin (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18117:15)
+    at commitPassiveMountEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:18107:11)
+    at flushPassiveEffectsImpl (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19488:11)
+    at flushPassiveEffects (http://localhost:5173/node_modules/.vite/deps/chunk-373CG7ZK.js?v=a7105766:19445:22)

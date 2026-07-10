@@ -43,13 +43,15 @@ class V1GitService {
     sessionApiKey: string | null | undefined,
     path: string,
   ): Promise<GitChange[]> {
-    const url = this.buildRuntimeUrl(conversationUrl, `/api/git/changes`);
+    const url = this.buildRuntimeUrl(
+      conversationUrl,
+      `/api/git/changes/${encodeURIComponent(path)}`,
+    );
     const headers = buildSessionHeaders(sessionApiKey);
 
     // V1 API returns V1GitChangeStatus types, we need to map them to V0 format
     const { data } = await axios.get<V1GitChange[]>(url, {
       headers,
-      params: { path },
     });
 
     // Validate response is an array (could be HTML error page if runtime is dead)
@@ -80,12 +82,14 @@ class V1GitService {
     sessionApiKey: string | null | undefined,
     path: string,
   ): Promise<GitChangeDiff> {
-    const url = this.buildRuntimeUrl(conversationUrl, `/api/git/diff`);
+    const url = this.buildRuntimeUrl(
+      conversationUrl,
+      `/api/git/diff/${encodeURIComponent(path)}`,
+    );
     const headers = buildSessionHeaders(sessionApiKey);
 
     const { data } = await axios.get<GitChangeDiff>(url, {
       headers,
-      params: { path },
     });
     return data;
   }

@@ -463,6 +463,7 @@ class LLM(RetryMixin, DebugMixin):
                 headers={
                     'Authorization': f'Bearer {self.config.api_key.get_secret_value() if self.config.api_key else None}'
                 },
+                timeout=30.0,
             )
 
             try:

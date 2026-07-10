@@ -107,10 +107,21 @@ class BrowserEnv:
             env = gym.make(self.browsergym_eval_env, tags_to_mark='all', timeout=100000)
         else:
             downloads_path = os.getenv('BROWSERGYM_DOWNLOAD_DIR')
-            if not downloads_path and _is_local_runtime():
-                downloads_path = str(Path.home() / '.cache' / 'browsergym-downloads')
             if not downloads_path:
-                downloads_path = '/workspace/.downloads/'
+                # Try to use /workspace/.downloads/ if in a container environment
+                workspace_downloads = Path('/workspace/.downloads/')
+                if workspace_downloads.parent.exists() and os.access(
+                    workspace_downloads.parent, os.W_OK
+                ):
+                    downloads_path = str(workspace_downloads)
+                else:
+                    # Fallback to user cache directory for local/non-container environments
+                    downloads_path = str(
+                        Path.home() / '.cache' / 'browsergym-downloads'
+                    )
+                    logger.debug(
+                        f'Using user cache directory for browser downloads: {downloads_path}'
+                    )
             env = gym.make(
                 'browsergym/openended',
                 task_kwargs={'start_url': 'about:blank', 'goal': 'PLACEHOLDER_GOAL'},

@@ -10,7 +10,7 @@ export function getGitPath(
   selectedRepository: string | null | undefined,
 ): string {
   if (!selectedRepository) {
-    return "/workspace/project";
+    return "workspace";
   }
 
   // Extract the repository name from "owner/repo" format
@@ -18,5 +18,5 @@ export function getGitPath(
   const parts = selectedRepository.split("/");
   const repoName = parts.length > 1 ? parts[1] : parts[0];
 
-  return `/workspace/project/${repoName}`;
+  return `workspace/${repoName}`;
 }

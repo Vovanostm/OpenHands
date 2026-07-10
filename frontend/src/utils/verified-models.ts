@@ -6,6 +6,7 @@ export const VERIFIED_PROVIDERS = [
   "mistral",
   "lemonade",
   "clarifai",
+  "internal",
 ];
 export const VERIFIED_MODELS = [
   "claude-opus-4-6",
@@ -25,6 +26,24 @@ export const VERIFIED_MODELS = [
   "qwen3-coder-next",
   "glm-4.7",
   "glm-5",
+  "deepseek-v3-1-terminus",
+  "deepseek-v3-1-terminus-batch",
+  "deepseek-v3-2",
+  "glm-4-7",
+  "gpt-oss-120b",
+  "kimi-k2-5",
+  "mini-max-m2-1",
+  "qwen3-coder-480b-a35b-runtime",
+  "zeliboba_lts_235b_aligned_quantized_202510",
+  "zeliboba_lts_235b_batched_aligned_quantized_202510",
+  "zeliboba_lts_32b_aligned_quantized_202511",
+  "zeliboba_lts_32b_aligned_quantized_202511_reasoner",
+  "zeliboba_lts_32b_batched_aligned_quantized_202511",
+  "zeliboba_lts_32b_batched_aligned_quantized_202511_reasoner",
+  "internal-soy-yagpt",
+  "deepseek_v3_deepagent",
+  "deepseek_v3_for_soy",
+  "deepseek_r1_by_soy",
 ];
 
 // LiteLLM does not return OpenAI models with the provider, so we list them here to set them ourselves for consistency
@@ -53,6 +72,28 @@ export const VERIFIED_ANTHROPIC_MODELS = [
 // LiteLLM does not return the compatible Mistral models with the provider, so we list them here to set them ourselves
 // (e.g., they return `devstral-small-2505` instead of `mistral/devstral-small-2505`)
 export const VERIFIED_MISTRAL_MODELS = ["devstral-medium-2512"];
+
+// Internal Yandex models via Eliza API
+export const VERIFIED_INTERNAL_MODELS = [
+  "deepseek-v3-1-terminus",
+  "deepseek-v3-1-terminus-batch",
+  "deepseek-v3-2",
+  "glm-4-7",
+  "gpt-oss-120b",
+  "kimi-k2-5",
+  "mini-max-m2-1",
+  "qwen3-coder-480b-a35b-runtime",
+  "zeliboba_lts_235b_aligned_quantized_202510",
+  "zeliboba_lts_235b_batched_aligned_quantized_202510",
+  "zeliboba_lts_32b_aligned_quantized_202511",
+  "zeliboba_lts_32b_aligned_quantized_202511_reasoner",
+  "zeliboba_lts_32b_batched_aligned_quantized_202511",
+  "zeliboba_lts_32b_batched_aligned_quantized_202511_reasoner",
+  "internal-soy-yagpt",
+  "deepseek_v3_deepagent",
+  "deepseek_v3_for_soy",
+  "deepseek_r1_by_soy",
+];
 
 // LiteLLM does not return the compatible OpenHands models with the provider, so we list them here to set them ourselves
 // (e.g., they return `claude-sonnet-4-20250514` instead of `openhands/claude-sonnet-4-20250514`)

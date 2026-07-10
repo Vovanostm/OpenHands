@@ -13,6 +13,7 @@ import sys
 import time
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import AsyncGenerator
 
 import base62
@@ -134,14 +135,18 @@ class ProcessSandboxService(SandboxService):
         )
 
         try:
-            # Start the process
+            # Start the process with output redirected to files to avoid PIPE deadlock
+            log_file = Path(working_dir) / f'agent_server_{sandbox_id}.log'
+            log_handle = open(log_file, 'w')
             process = subprocess.Popen(
                 cmd,
                 env=env,
                 cwd=working_dir,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                stdout=log_handle,
+                stderr=subprocess.STDOUT,
             )
+            # Store log handle for cleanup
+            process._log_handle = log_handle  # type: ignore
 
             # Wait a moment for the process to start
             await asyncio.sleep(1)
@@ -149,6 +154,10 @@ class ProcessSandboxService(SandboxService):
             # Check if process is still running
             if process.poll() is not None:
                 stdout, stderr = process.communicate()
+                _logger.error('Agent process failed to start')
+                _logger.error(f'Exit code: {process.returncode}')
+                _logger.error(f'Stdout: {stdout.decode() if stdout else "empty"}')
+                _logger.error(f'Stderr: {stderr.decode() if stderr else "empty"}')
                 raise SandboxError(f'Agent process failed to start: {stderr.decode()}')
 
             return process
@@ -290,6 +299,25 @@ class ProcessSandboxService(SandboxService):
         self, sandbox_spec_id: str | None = None, sandbox_id: str | None = None
     ) -> SandboxInfo:
         """Start a new sandbox."""
+        # Generate unique sandbox ID if not provided
+        if sandbox_id is None:
+            sandbox_id = base62.encodebytes(os.urandom(16))
+
+        # Check if sandbox already exists and is running
+        existing_sandbox = await self.get_sandbox(sandbox_id)
+        if existing_sandbox is not None:
+            if existing_sandbox.status == SandboxStatus.RUNNING:
+                _logger.info(
+                    f'Sandbox {sandbox_id} already exists and is running, reusing it'
+                )
+                return existing_sandbox
+            else:
+                _logger.info(
+                    f'Sandbox {sandbox_id} exists but is not running, recreating it'
+                )
+                # Clean up the old sandbox before creating a new one
+                await self.delete_sandbox(sandbox_id)
+
         # Get sandbox spec
         if sandbox_spec_id is None:
             sandbox_spec = await self.sandbox_spec_service.get_default_sandbox_spec()
@@ -301,10 +329,7 @@ class ProcessSandboxService(SandboxService):
                 raise ValueError('Sandbox Spec not found')
             sandbox_spec = sandbox_spec_maybe
 
-        # Generate unique sandbox ID and session API key
-        # Use provided sandbox_id if available, otherwise generate a random one
-        if sandbox_id is None:
-            sandbox_id = base62.encodebytes(os.urandom(16))
+        # Generate session API key for the new sandbox
         session_api_key = base62.encodebytes(os.urandom(32))
 
         # Find available port

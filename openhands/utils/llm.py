@@ -49,6 +49,28 @@ CLARIFAI_MODELS = [
     'clarifai/moonshotai.kimi.Kimi-K2-Instruct',
 ]
 
+# Internal Yandex models via Eliza API
+INTERNAL_MODELS = [
+    'deepseek-v3-1-terminus',
+    'deepseek-v3-1-terminus-batch',
+    'deepseek-v3-2',
+    'glm-4-7',
+    'gpt-oss-120b',
+    'kimi-k2-5',
+    'mini-max-m2-1',
+    'qwen3-coder-480b-a35b-runtime',
+    'zeliboba_lts_235b_aligned_quantized_202510',
+    'zeliboba_lts_235b_batched_aligned_quantized_202510',
+    'zeliboba_lts_32b_aligned_quantized_202511',
+    'zeliboba_lts_32b_aligned_quantized_202511_reasoner',
+    'zeliboba_lts_32b_batched_aligned_quantized_202511',
+    'zeliboba_lts_32b_batched_aligned_quantized_202511_reasoner',
+    'internal-soy-yagpt',
+    'deepseek_v3_deepagent',
+    'deepseek_v3_for_soy',
+    'deepseek_r1_by_soy',
+]
+
 
 def is_openhands_model(model: str | None) -> bool:
     """Check if the model uses the OpenHands provider.
@@ -157,6 +179,6 @@ def get_supported_llm_models(
 
     # Use database-backed models if provided (SaaS), otherwise use hardcoded list
     openhands_models = verified_models if verified_models else OPENHANDS_MODELS
-    model_list = openhands_models + CLARIFAI_MODELS + model_list
+    model_list = openhands_models + CLARIFAI_MODELS + INTERNAL_MODELS + model_list
 
     return sorted(set(model_list))
